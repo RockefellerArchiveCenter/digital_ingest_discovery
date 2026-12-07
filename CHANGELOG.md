@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.9](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/compare/v1.1.8...v1.1.9) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** Scheduled dependency updates ([302a3bb](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/commit/302a3bb9eaac0ec159d887c902dbd192da342d11))
+* **deps:** Scheduled dependency updates ([302a3bb](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/commit/302a3bb9eaac0ec159d887c902dbd192da342d11))
+* **deps:** Scheduled dependency updates ([574f265](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/commit/574f2655785cd61fb765e6971372827ca99fc946))
+* **deps:** Scheduled dependency updates ([574f265](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/commit/574f2655785cd61fb765e6971372827ca99fc946))
+* **deps:** Scheduled dependency updates ([d2fe3e3](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/commit/d2fe3e34db228eca53ab8412c9334b8e124b37cd))
+
 ## [1.1.8](https://github.com/RockefellerArchiveCenter/digital_ingest_discovery/compare/v1.1.7...v1.1.8) (2026-11-19)
 
 
