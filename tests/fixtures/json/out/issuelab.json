@@ -2,7 +2,7 @@
     "title": "Organizational Charts",
     "identifier": "f78742e5-6af9-4756-a94a-6cd297406d51",
     "organization": "https://aurora.rockarch.org/api/orgs/5/",
-    "origin": "aurora",
+    "origin": "issuelab",
     "bag_it_name": "RAC4815",
     "process_status": 90,
     "file_size": "131216279",
@@ -137,11 +137,15 @@
             "endTime": "2019-08-27 11:54:37.956079+00:00"
         }
     ],
-    "archivesspace_identifier": null,
+    "archivesspace_identifier": "/repositories/2/archival_objects/1234",
     "archivesspace_parent_identifier": null,
+    "report_id": "98517",
     "created_time": "2019-08-27T07:54:37.952659-04:00",
     "modified_time": "2020-06-04T11:06:12.832484-04:00",
     "identifiers": {
+        "archivesspace_archival_object": "/repositories/2/archival_objects/1234",
+        "archivesspace_ref_id": "123456",
+        "dimes_object": "Xu28VeAknACEvNWYkUmRbv",
         "issuelab_report": "98517"
     }
 }
