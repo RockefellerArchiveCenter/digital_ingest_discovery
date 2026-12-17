@@ -137,9 +137,14 @@ class PackageDiscoverer(object):
                 pass
 
         """Move Issue Lab report ID (if it exists) to identifiers"""
-        if package_data.get('report_id'):
+        if package_data.get('origin', '') == 'issuelab':
             report_id = package_data['report_id']
-            package_data['identifiers'].update({'issuelab_report': report_id})
+            download_name = package_data['download_name']
+            package_data['identifiers'].update(
+                {
+                    'issuelab_report': report_id,
+                    'issuelab_download': download_name
+                })
 
         """Move metadata title to title key"""
         if not package_data.get('title'):

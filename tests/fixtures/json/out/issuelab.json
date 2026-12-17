@@ -140,12 +140,14 @@
     "archivesspace_identifier": "/repositories/2/archival_objects/1234",
     "archivesspace_parent_identifier": null,
     "report_id": "98517",
+    "download_name": "98517.pdf",
     "created_time": "2019-08-27T07:54:37.952659-04:00",
     "modified_time": "2020-06-04T11:06:12.832484-04:00",
     "identifiers": {
         "archivesspace_archival_object": "/repositories/2/archival_objects/1234",
         "archivesspace_ref_id": "123456",
         "dimes_object": "Xu28VeAknACEvNWYkUmRbv",
-        "issuelab_report": "98517"
+        "issuelab_report": "98517",
+        "issuelab_download": "98517.pdf"
     }
 }
