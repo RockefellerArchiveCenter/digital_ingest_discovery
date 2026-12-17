@@ -178,14 +178,14 @@ def test_download(mock_as, mock_get, mock_role):
 
 
 @mock_aws
-@patch('src.discover_packages.PackageDiscoverer.get_as_ref_id')
+@patch('src.discover_packages.PackageDiscoverer.handle_package_data')
 @patch('asnake.client.ASnakeClient.get')
 @patch('asnake.client.ASnakeClient.authorize')
-def test_unpack_digitized(mock_as, mock_get, mock_refid):
+def test_unpack(mock_as, mock_get, mock_package_data):
     """Tests unpacking digitization package."""
     mock_as.return_value = True
     mock_get.return_value.text = "v.4.2.0"
-    mock_refid.return_value = "123456"
+    mock_package_data.return_value = {}
     discoverer = PackageDiscoverer(*ARGS)
     identifier = "f78742e5-6af9-4756-a94a-6cd297406d50"
     discoverer.package_id = identifier
@@ -201,45 +201,30 @@ def test_unpack_digitized(mock_as, mock_get, mock_refid):
 
     package_filepath, package_data = discoverer.unpack(tmp_path)
 
+    mock_package_data.assert_called_once()
+    assert package_data == {}
+
     assert isinstance(package_filepath, str)
-    with open(Path("tests", "fixtures", "json", f"{identifier}.json"), "r") as df:
-        expected_data = json.load(df)
-        assert package_data == expected_data
     assert s3.head_object(Bucket=discoverer.assembly_bucket, Key=f"{discoverer.package_id}.tar.gz")
 
-    mock_refid.assert_called_once_with('/repositories/2/archival_objects/1150893')
 
-
-@mock_aws
 @patch('src.discover_packages.PackageDiscoverer.get_as_ref_id')
 @patch('asnake.client.ASnakeClient.get')
 @patch('asnake.client.ASnakeClient.authorize')
-def test_unpack_aurora(mock_as, mock_get, mock_refid):
-    """Tests unpacking for aurora package."""
+def test_handle_package_data(mock_as, mock_get, mock_refid):
     mock_as.return_value = True
     mock_get.return_value.text = "v.4.2.0"
+    mock_refid.return_value = "123456"
     discoverer = PackageDiscoverer(*ARGS)
-    identifier = "f78742e5-6af9-4756-a94a-6cd297406d51"
-    discoverer.package_id = identifier
-    fixture_path = Path(
-        "tests",
-        "fixtures",
-        "bags",
-        f"{identifier}.tar.gz")
-    tmp_path = Path(discoverer.ebs_path, f"{discoverer.package_id}.tar.gz")
-    copy(fixture_path, tmp_path)
-    s3 = boto3.client('s3', region_name='us-east-1')
-    s3.create_bucket(Bucket=discoverer.assembly_bucket)
 
-    package_filepath, package_data = discoverer.unpack(tmp_path)
+    for identifier in ['digitization', 'aurora', 'issuelab']:
+        with open(Path('tests', 'fixtures', 'json', 'in', f'{identifier}.json')) as df:
+            in_json = json.load(df)
+        with open(Path('tests', 'fixtures', 'json', 'out', f'{identifier}.json')) as df:
+            out_json = json.load(df)
 
-    assert isinstance(package_filepath, str)
-    with open(Path("tests", "fixtures", "json", f"{identifier}.json"), "r") as df:
-        expected_data = json.load(df)
-        assert package_data == expected_data
-    assert s3.head_object(Bucket=discoverer.assembly_bucket, Key=f"{discoverer.package_id}.tar.gz")
-
-    mock_refid.assert_not_called()
+        output = discoverer.handle_package_data(in_json)
+        assert output == out_json
 
 
 @mock_aws
